@@ -41,6 +41,7 @@ public class Player : IComparable<Player>
     /// </summary>
     public int CompareTo(Player other)
     {
-        return 0;   // TODO (Task 1)
+        if (other == null) return 1;
+        return string.Compare(Name, other.Name, StringComparison.OrdinalIgnoreCase);
     }
 }
