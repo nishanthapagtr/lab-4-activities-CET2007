@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Generic;
+
+/// <summary>
+/// Business logic: sorting, ranking and searching. Every method returns a new list,
+/// so the original order (file order) is never changed.
+/// </summary>
+public class Leaderboard
+{
+    private List<Player> players;
+
+    public Leaderboard(List<Player> players)
+    {
+        this.players = players;
+        AssignRanks();
+    }
+
+    public int Count
+    {
+        get { return players.Count; }
+    }
+
+    // ------------------------------------------------------------ Sorting
+    public List<Player> SortByName()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort();                          // uses Player.CompareTo() (Task 1)
+        return copy;
+    }
+
+    public List<Player> SortByPoints()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort(new PointsComparer());
+        return copy;
+    }
+
+    public List<Player> SortByTier()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort(new TierComparer());        // Task 2
+        return copy;
+    }
+
+    public List<Player> SortByDate()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort(new DateComparer());        // Task 2
+        return copy;
+    }
+
+    // ------------------------------------------------------------ Task 3
+    /// <summary>
+    /// Gives every player a Rank from the points order. Equal points share a rank (1, 2, 3, 3, 5).
+    /// </summary>
+    private void AssignRanks()
+    {
+        // TODO (Task 3)
+    }
+
+    // ------------------------------------------------------------ Searching
+    /// <summary>
+    /// Linear search through the list in file order. Complete.
+    /// </summary>
+    public Player LinearSearchByName(string name, out int checks)
+    {
+        checks = 0;
+        foreach (Player p in players)
+        {
+            checks++;
+            if (string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase))
+                return p;
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------ Task 4
+    /// <summary>
+    /// Binary search by full name on a list sorted by name.
+    /// </summary>
+    public Player BinarySearchByName(string name, out int checks)
+    {
+        checks = 0;
+        return null;   // TODO (Task 4)
+    }
+
+    // ------------------------------------------------------------ Task 5
+    /// <summary>
+    /// Every player whose name contains the text, ignoring capitals, sorted by name.
+    /// </summary>
+    public List<Player> SearchByPartialName(string text)
+    {
+        return new List<Player>();   // TODO (Task 5)
+    }
+
+    /// <summary>
+    /// Every player whose LastMatch is from 'from' to 'to' (both included), newest first.
+    /// </summary>
+    public List<Player> FilterByDateRange(DateTime from, DateTime to)
+    {
+        return new List<Player>();   // TODO (Task 5)
+    }
+
+    // ------------------------------------------------------------ Filters (complete)
+    public List<Player> FilterByTier(string tier)
+    {
+        List<Player> result = new List<Player>();
+        foreach (Player p in players)
+        {
+            if (p.Tier == tier)
+                result.Add(p);
+        }
+        result.Sort(new PointsComparer());
+        return result;
+    }
+
+    public List<Player> FilterByPoints(int min, int max)
+    {
+        List<Player> result = new List<Player>();
+        foreach (Player p in players)
+        {
+            if (p.Points >= min && p.Points <= max)
+                result.Add(p);
+        }
+        result.Sort(new PointsComparer());
+        return result;
+    }
+}
