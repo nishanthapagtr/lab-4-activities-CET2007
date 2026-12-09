@@ -52,4 +52,28 @@ public class DateComparer : IComparer<Player>
 
         return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase); // Name A-Z
     }
+    public class WinsHighToLowComparer : IComparer<Player>
+    {
+        public int Compare(Player a, Player b)
+        {
+            int result = b.Wins.CompareTo(a.Wins); // b before a = highest wins first
+            if (result != 0)
+                return result;
+
+            return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    public class WinsLowToHighComparer : IComparer<Player>
+    {
+        public int Compare(Player a, Player b)
+        {
+            int result = a.Wins.CompareTo(b.Wins); // a before b = lowest wins first
+            if (result != 0)
+                return result;
+
+            return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
 }

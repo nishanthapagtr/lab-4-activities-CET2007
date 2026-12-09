@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using static DateComparer;
 
 /// <summary>
 /// Business logic: sorting, ranking and searching. Every method returns a new list,
@@ -162,6 +163,20 @@ public class Leaderboard
         result.Sort(new PointsComparer());
         return result;
     }
+    public List<Player> SortByWinsHighToLow()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort(new WinsHighToLowComparer());
+        return copy;
+    }
+
+    public List<Player> SortByWinsLowToHigh()
+    {
+        List<Player> copy = new List<Player>(players);
+        copy.Sort(new WinsLowToHighComparer());
+        return copy;
+    }
+
 
     public List<Player> FilterByPoints(int min, int max)
     {
